@@ -1,26 +1,59 @@
 @import "tailwindcss";
 
+/*
+ * Bale Lembur brand tokens.
+ * Palette dominance rule: cream/embun 60%, green/hutan 30%, gold+brown 10%.
+ * Backgrounds are cream (not pure white); text is arang (not pure black).
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --hutan: #2e4636;
+  --hutan-deep: #21342a;
+  --hutan-ink: #1b2a22;
+  --emas: #c98a3c;
+  --emas-soft: #d9a85e;
+  --kopi: #5a3e2c;
+  --sage: #7e8c72;
+  --sage-soft: #aeb9a3;
+  --kabut: #e4e6db;
+  --embun: #f4f4ec;
+  --arang: #1e1b16;
+  --line: #dad8ca;
+  --whatsapp: #25d366;
+
+  --background: var(--embun);
+  --foreground: var(--arang);
 }
 
 @theme inline {
+  /* Base */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Brand colors -> Tailwind utilities (bg-hutan, text-emas, border-line, ...) */
+  --color-hutan: var(--hutan);
+  --color-hutan-deep: var(--hutan-deep);
+  --color-hutan-ink: var(--hutan-ink);
+  --color-emas: var(--emas);
+  --color-emas-soft: var(--emas-soft);
+  --color-kopi: var(--kopi);
+  --color-sage: var(--sage);
+  --color-sage-soft: var(--sage-soft);
+  --color-kabut: var(--kabut);
+  --color-embun: var(--embun);
+  --color-arang: var(--arang);
+  --color-line: var(--line);
+  --color-whatsapp: var(--whatsapp);
+
+  /* Fonts (set in layout via next/font) */
+  --font-sans: var(--font-mulish);
+  --font-serif: var(--font-spectral);
+
+  /* Rounded, soft feel */
+  --radius: 1rem;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
 }
