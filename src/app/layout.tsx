@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Mulish, Spectral } from "next/font/google";
-import { siteConfig } from "@/config/site";
-import { Navbar } from "@/components/layout/navbar";
-import { Footer } from "@/components/layout/footer";
 import { WhatsAppFloat } from "@/components/common/whatsapp-float";
 import { WhatsAppStickyBar } from "@/components/common/whatsapp-sticky-bar";
+import { Footer } from "@/components/layout/footer";
+import { Navbar } from "@/components/layout/navbar";
+import { siteConfig } from "@/config/site";
 import "./globals.css";
 
 const mulish = Mulish({
