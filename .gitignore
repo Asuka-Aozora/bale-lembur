@@ -33,6 +33,10 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 !.env.example
+!*.env.example
+!*.env.test.example
+!**/.*.example
+!**/*.example
 
 # vercel
 .vercel
@@ -40,3 +44,22 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# venv
+.venv
+venv
+.venv/
+venv/
+**/venv/
+**/.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+**/*.pyc
+**/__pycache__/
+.pytest_cache/
+**/.pytest_cache/
+.pytest_cache
+
+
