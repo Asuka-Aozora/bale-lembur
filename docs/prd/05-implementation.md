@@ -4,20 +4,20 @@ Phased build mapped to the implementation plan. Go-Live target: **TODO(owner)**.
 
 | Task | Deliverable | QA test file | Status |
 |------|-------------|--------------|--------|
-| 1 | Scaffold Next 16 + PRD docs | `qa/smoke/test_health.py` | in progress |
-| 2 | Design tokens, fonts, layout shell | — | pending |
-| 3 | Content config layer + self-check | `config.check.ts` | pending |
-| 4 | Shared libs + shadcn primitives | — | pending |
-| 5 | Layout components + WhatsApp CTAs | `e2e/mobile-cta.spec.ts` | pending |
-| 6 | `leads` table + `/api/lead` route | `qa/modules/lead/test_lead.py` | pending |
-| 7 | Lead form (wa.me + Supabase log) | `e2e/lead-flow.spec.ts` | pending |
-| 8 | Reusable content sections | — | pending |
-| 9 | Homepage + content pages | `qa/modules/pages/test_pages.py` | pending |
-| 10 | Detail/location/gallery/faq/contact/privacy | `qa/modules/pages/test_pages.py` | pending |
-| 11 | Assets, SEO infra, analytics | `qa/modules/pages/test_pages.py` | pending |
-| 12 | pytest black-box suite | (this) | pending |
-| 13 | Playwright E2E | (this) | pending |
-| 14 | Deployment prep + docs finalize | — | pending |
+| 1 | Scaffold Next 16 + PRD docs | `qa/smoke/test_health.py` (1 test) | completed |
+| 2 | Design tokens, fonts, layout shell | — | completed |
+| 3 | Content config layer + self-check | `config.check.ts` (passed) | completed |
+| 4 | Shared libs + shadcn primitives | — | completed |
+| 5 | Layout components + WhatsApp CTAs | `e2e/mobile-cta.spec.ts` (2 tests) | completed |
+| 6 | `leads` table + `/api/lead` route | `qa/modules/lead/test_lead.py` (4 tests) | completed |
+| 7 | Lead form (wa.me + Supabase log) | `e2e/lead-flow.spec.ts` (1 test) | completed |
+| 8 | Reusable content sections | — | completed |
+| 9 | Homepage + content pages | `qa/modules/pages/test_pages.py` (12 tests) | completed |
+| 10 | Detail/location/gallery/faq/contact/privacy | `qa/modules/pages/test_pages.py` | completed |
+| 11 | Assets, SEO infra, analytics | `qa/modules/pages/test_pages.py` | completed |
+| 12 | pytest black-box suite | (17 tests passed) | completed |
+| 13 | Playwright E2E | (4 tests passed) | completed |
+| 14 | Deployment prep + docs finalize | — | completed |
 
 ## Per-phase notes
 
