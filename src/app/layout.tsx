@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { Mulish, Spectral } from "next/font/google";
 import { siteConfig } from "@/config/site";
+import { Navbar } from "@/components/layout/navbar";
+import { Footer } from "@/components/layout/footer";
+import { WhatsAppFloat } from "@/components/common/whatsapp-float";
+import { WhatsAppStickyBar } from "@/components/common/whatsapp-sticky-bar";
 import "./globals.css";
 
 const mulish = Mulish({
@@ -45,7 +49,13 @@ export default function RootLayout({
       lang="id"
       className={`${mulish.variable} ${spectral.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col pb-16 lg:pb-0">
+        <Navbar />
+        <div className="flex flex-1 flex-col">{children}</div>
+        <Footer />
+        <WhatsAppFloat />
+        <WhatsAppStickyBar />
+      </body>
     </html>
   );
 }
