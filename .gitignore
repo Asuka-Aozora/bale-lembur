@@ -62,4 +62,13 @@ __pycache__/
 **/.pytest_cache/
 .pytest_cache
 
+# Playwright
+test-results/
+**/test-results/
+playwright-report/
+**/playwright-report/
+blob-report/
+**/blob-report/
+
+
 

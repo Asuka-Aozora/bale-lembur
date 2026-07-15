@@ -11,6 +11,7 @@ export function WhatsAppFloat({ context = "global" }: WhatsAppFloatProps) {
 
   return (
     <a
+      id="whatsapp-float-bubble"
       href={link}
       target="_blank"
       rel="noopener noreferrer"

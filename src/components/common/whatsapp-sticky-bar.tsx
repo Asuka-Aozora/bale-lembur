@@ -12,7 +12,10 @@ export function WhatsAppStickyBar({
   const link = waLink(siteConfig.waNumber, message);
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-40 lg:hidden bg-embun border-t border-line p-3 flex justify-center shadow-lg">
+    <div
+      id="whatsapp-sticky-bar"
+      className="fixed bottom-0 left-0 right-0 z-40 lg:hidden bg-embun border-t border-line p-3 flex justify-center shadow-lg"
+    >
       <a
         href={link}
         target="_blank"
