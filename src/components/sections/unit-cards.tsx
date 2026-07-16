@@ -1,117 +1,111 @@
-import { Bath, BedDouble, Maximize } from "lucide-react";
+import { ArrowRight, Bath, BedDouble, Car } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { Ornament } from "@/components/common/ornament";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardFooter } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { pricing } from "@/config/pricing";
 import { units } from "@/config/units";
-import { formatRupiah } from "@/lib/format";
+import { formatJuta } from "@/lib/format";
 
 export function UnitCards() {
   return (
-    <section id="tipe" className="py-16 md:py-24 bg-embun/20">
+    <section id="tipe" className="py-16 md:py-24 bg-cream scroll-mt-20">
       <div className="container mx-auto px-6 max-w-6xl">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="font-serif text-sm uppercase tracking-widest text-emas font-semibold">
-            Pilihan Hunian
-          </span>
-          <h2 className="font-serif text-3xl md:text-4xl font-bold text-hutan mt-2">
-            Tipe Rumah Eksklusif
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <Ornament className="mb-3" />
+          <h2 className="font-serif text-3xl md:text-4xl font-bold text-hutan">
+            Pilihan Type Rumah
           </h2>
-          <p className="text-arang/75 text-sm md:text-base mt-4">
-            Dirancang dengan tata ruang optimal untuk memaksimalkan sirkulasi
-            udara dan cahaya alami.
-          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-4xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
           {units.map((unit) => {
             const price = pricing[unit.priceKey];
 
             return (
               <Card
                 key={unit.slug}
-                className="group flex flex-col h-full bg-white"
+                className="group flex flex-col overflow-hidden bg-white"
               >
-                {/* Image Section */}
+                {/* Image */}
                 <div className="relative aspect-[16/10] w-full overflow-hidden">
                   <Image
                     src={unit.images[0]}
-                    alt={unit.name}
+                    alt={`Fasad ${unit.name} Bale Lembur Padaasih`}
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-cover group-hover:scale-105 transition-transform duration-300"
                   />
-                  {/* Free Kitchen Set Badge */}
-                  {unit.freeKitchenSet && (
+                  {unit.badge && (
                     <Badge
-                      variant="emas"
-                      className="absolute top-4 right-4 z-10 font-semibold shadow-xs"
+                      variant={unit.badge.variant}
+                      className="absolute top-4 left-4 z-10 shadow-xs"
                     >
-                      Bonus Kitchen Set
+                      {unit.badge.label}
                     </Badge>
                   )}
-                  {/* Tipe Badge */}
-                  <Badge
-                    variant="default"
-                    className="absolute bottom-4 left-4 z-10 font-bold bg-hutan border-transparent"
-                  >
-                    {unit.floors} Lantai
-                  </Badge>
                 </div>
 
-                <CardContent className="pt-6 flex-1 flex flex-col gap-4">
-                  <div>
-                    <span className="text-xs uppercase tracking-wider text-emas font-semibold font-serif">
-                      {unit.tagline}
+                <div className="flex flex-1 flex-col gap-4 px-6 pb-6">
+                  <h3 className="font-serif text-2xl font-bold text-hutan">
+                    {unit.name.startsWith("Tipe")
+                      ? unit.name.replace("Tipe", "Type")
+                      : unit.name}
+                  </h3>
+
+                  {/* Specs */}
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-arang/70">
+                    <span className="flex items-center gap-1.5">
+                      <BedDouble
+                        className="size-4 text-hutan"
+                        strokeWidth={1.5}
+                      />
+                      {unit.bedrooms} KT
                     </span>
-                    <h3 className="font-serif text-2xl font-bold text-hutan mt-1">
-                      {unit.name}
-                    </h3>
+                    <span className="flex items-center gap-1.5">
+                      <Bath className="size-4 text-hutan" strokeWidth={1.5} />
+                      {unit.bathrooms} KM
+                    </span>
+                    <span className="flex items-center gap-1.5">
+                      <Car className="size-4 text-hutan" strokeWidth={1.5} />
+                      Carport
+                    </span>
                   </div>
 
-                  {/* Price */}
-                  <div className="flex flex-col">
-                    <span className="text-xs text-arang/50 line-through">
-                      {formatRupiah(price.strikethrough)}
-                    </span>
-                    <span className="text-xl font-bold text-emas font-serif">
-                      {formatRupiah(price.promo)}
-                      <span className="text-xs text-arang/60 font-sans font-normal ml-1">
-                        (Promo Fase Awal)
-                      </span>
-                    </span>
+                  {/* Price + link */}
+                  <div className="flex items-end justify-between mt-auto pt-2">
+                    <div>
+                      <p className="text-[0.7rem] uppercase tracking-wider text-arang/50 font-semibold">
+                        Mulai
+                      </p>
+                      <p className="font-serif text-xl font-bold text-emas">
+                        {formatJuta(price.promo)}
+                      </p>
+                    </div>
+                    <Link
+                      href={`/tipe/${unit.slug}`}
+                      className="inline-flex items-center gap-1 text-sm font-semibold text-hutan hover:text-emas transition-colors"
+                    >
+                      Lihat Detail
+                      <ArrowRight className="size-4" />
+                    </Link>
                   </div>
-
-                  {/* Specs Summary */}
-                  <div className="grid grid-cols-3 gap-2 border-y border-line py-3 mt-2 text-xs text-arang/70">
-                    <div className="flex items-center gap-1.5 justify-center">
-                      <Maximize className="size-4 text-hutan shrink-0" />
-                      <span>LT {unit.landSize}m²</span>
-                    </div>
-                    <div className="flex items-center gap-1.5 justify-center">
-                      <Maximize className="size-4 text-hutan shrink-0" />
-                      <span>LB {unit.buildingSize}m²</span>
-                    </div>
-                    <div className="flex items-center gap-1.5 justify-center">
-                      <BedDouble className="size-4 text-hutan shrink-0" />
-                      <span>{unit.bedrooms} Kamar</span>
-                    </div>
-                  </div>
-                </CardContent>
-
-                <CardFooter className="flex gap-3">
-                  <Button asChild variant="outline" className="flex-1">
-                    <Link href={`/tipe/${unit.slug}`}>Detail Spesifikasi</Link>
-                  </Button>
-                  <Button asChild variant="default" className="flex-1">
-                    <Link href="/kontak">Pesan Sekarang</Link>
-                  </Button>
-                </CardFooter>
+                </div>
               </Card>
             );
           })}
+        </div>
+
+        {/* Lihat Semua Type */}
+        <div className="flex justify-center mt-10">
+          <Button asChild variant="default">
+            <Link href="/tipe/45">
+              Lihat Semua Type
+              <ArrowRight className="size-4" />
+            </Link>
+          </Button>
         </div>
       </div>
     </section>

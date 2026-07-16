@@ -12,10 +12,11 @@
   --emas: #c98a3c;
   --emas-soft: #d9a85e;
   --kopi: #5a3e2c;
-  --sage: #7e8c72;
+  --sage: #94a488;
   --sage-soft: #aeb9a3;
   --kabut: #e4e6db;
-  --embun: #f4f4ec;
+  --embun: #f1f1e9;
+  --cream: #f8f6f1;
   --arang: #1e1b16;
   --line: #dad8ca;
   --whatsapp: #25d366;
@@ -40,13 +41,14 @@
   --color-sage-soft: var(--sage-soft);
   --color-kabut: var(--kabut);
   --color-embun: var(--embun);
+  --color-cream: var(--cream);
   --color-arang: var(--arang);
   --color-line: var(--line);
   --color-whatsapp: var(--whatsapp);
 
   /* Fonts (set in layout via next/font) */
-  --font-sans: var(--font-mulish);
-  --font-serif: var(--font-spectral);
+  --font-sans: var(--font-poppins);
+  --font-serif: var(--font-playfair);
 
   /* Rounded, soft feel */
   --radius: 1rem;

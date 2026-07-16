@@ -19,6 +19,11 @@ export interface UnitType {
   freeKitchenSet: boolean;
   images: string[];
   priceKey: "45" | "60";
+  /** Marketing badge shown on the unit card (e.g. "Terlaris", "Rooftop"). */
+  badge?: {
+    label: string;
+    variant: "terlaris" | "siap-huni" | "rooftop";
+  };
 }
 
 export interface Facility {

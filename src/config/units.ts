@@ -12,6 +12,7 @@ export const units: UnitType[] = [
     bathrooms: 1,
     freeKitchenSet: true,
     priceKey: "45",
+    badge: { label: "Terlaris", variant: "terlaris" },
     images: [
       "/images/tipe45-front.jpg",
       "/images/tipe45-living.jpg",
@@ -44,6 +45,7 @@ export const units: UnitType[] = [
     bathrooms: 2,
     freeKitchenSet: true,
     priceKey: "60",
+    badge: { label: "Rooftop", variant: "rooftop" },
     images: [
       "/images/tipe60-front.jpg",
       "/images/tipe60-rooftop.jpg",

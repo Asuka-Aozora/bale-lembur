@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -9,19 +9,57 @@ import { siteConfig } from "@/config/site";
 import { waLink, waMessage } from "@/config/wa";
 import { cn } from "@/lib/utils";
 
+const navLinks = [
+  { href: "/", label: "Beranda" },
+  { href: "/tentang", label: "Tentang" },
+  { href: "/#tipe", label: "Type Rumah" },
+  { href: "/lokasi", label: "Lokasi" },
+  { href: "/galeri", label: "Galeri" },
+  { href: "/faq", label: "FAQ" },
+  { href: "/kontak", label: "Kontak" },
+];
+
+function BrandMark() {
+  return (
+    <Link href="/" className="flex items-center gap-2.5">
+      {/* Julang-ngapak roof mark */}
+      <svg
+        width="34"
+        height="34"
+        viewBox="0 0 32 32"
+        fill="none"
+        aria-hidden="true"
+        className="text-hutan shrink-0"
+      >
+        <path d="M16 4 L28 15 L24 15 L16 8 L8 15 L4 15 Z" fill="currentColor" />
+        <path
+          d="M16 12 L23 18 V27 H9 V18 Z"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+        />
+        <path
+          d="M14 27 V21 H18 V27"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+        />
+      </svg>
+      <span className="flex flex-col leading-none">
+        <span className="font-serif text-base font-bold text-hutan tracking-[0.2em]">
+          BALE
+        </span>
+        <span className="font-serif text-base font-bold text-hutan tracking-[0.2em]">
+          LEMBUR
+        </span>
+      </span>
+    </Link>
+  );
+}
+
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
-
-  const navLinks = [
-    { href: "/tentang", label: "Tentang" },
-    { href: "/harga", label: "Harga & Promo" },
-    { href: "/lokasi", label: "Lokasi" },
-    { href: "/galeri", label: "Galeri" },
-    { href: "/progress", label: "Progress" },
-    { href: "/faq", label: "FAQ" },
-    { href: "/kontak", label: "Kontak" },
-  ];
 
   const waContactLink = waLink(siteConfig.waNumber, waMessage("global"));
 
@@ -29,12 +67,7 @@ export function Navbar() {
     <nav className="sticky top-0 z-50 w-full border-b border-line bg-embun/95 backdrop-blur-md">
       <div className="container mx-auto px-4">
         <div className="flex h-16 items-center justify-between">
-          {/* Logo / Wordmark */}
-          <Link href="/" className="flex items-center space-x-2">
-            <span className="text-xl font-bold font-serif text-hutan tracking-wide">
-              {siteConfig.name}
-            </span>
-          </Link>
+          <BrandMark />
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex lg:items-center lg:space-x-6">
@@ -46,9 +79,9 @@ export function Navbar() {
                   key={link.href}
                   href={link.href}
                   className={cn(
-                    "text-sm font-medium transition-colors pb-1",
+                    "text-sm font-medium transition-colors",
                     isActive
-                      ? "text-hutan border-b-2 border-hutan font-semibold"
+                      ? "text-hutan font-semibold"
                       : "text-arang/70 hover:text-hutan",
                   )}
                 >
@@ -57,15 +90,17 @@ export function Navbar() {
               );
             })}
 
-            <Button asChild variant="default">
+            <Button asChild variant="default" size="sm">
               <a href={waContactLink} target="_blank" rel="noopener noreferrer">
-                Hubungi Kami
+                Chat WhatsApp
+                <ArrowRight className="size-4" />
               </a>
             </Button>
           </div>
 
           {/* Mobile Menu Button */}
           <button
+            type="button"
             className="lg:hidden p-2 text-arang/80"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle menu"
@@ -103,7 +138,8 @@ export function Navbar() {
             })}
             <Button asChild className="w-full">
               <a href={waContactLink} target="_blank" rel="noopener noreferrer">
-                Hubungi Kami
+                Chat WhatsApp
+                <ArrowRight className="size-4" />
               </a>
             </Button>
           </div>

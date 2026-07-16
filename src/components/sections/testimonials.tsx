@@ -9,7 +9,8 @@ export function Testimonials() {
         </div>
 
         <blockquote className="font-serif text-xl md:text-2xl italic text-hutan leading-relaxed max-w-2xl mx-auto">
-          &ldquo;5 keluarga pertama telah memutuskan bergabung dan memilih unit mereka sebelum iklan pertama kami ditayangkan.&rdquo;
+          &ldquo;5 keluarga pertama telah memutuskan bergabung dan memilih unit
+          mereka sebelum iklan pertama kami ditayangkan.&rdquo;
         </blockquote>
 
         <cite className="block text-xs uppercase tracking-widest text-emas font-bold font-serif mt-6">

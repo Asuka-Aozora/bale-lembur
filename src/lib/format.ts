@@ -6,6 +6,11 @@ export function formatRupiah(
   return showPrefix ? `Rp ${formatted}` : formatted;
 }
 
+/** "425 Juta-an" style display used on cards/hero. Assumes value in rupiah. */
+export function formatJuta(amount: number): string {
+  return `${Math.round(amount / 1000000)} Juta-an`;
+}
+
 export function formatPriceRange(
   priceStart: number | null,
   priceEnd: number | null,

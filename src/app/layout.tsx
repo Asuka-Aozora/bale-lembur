@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Mulish, Spectral } from "next/font/google";
+import { Playfair_Display, Poppins } from "next/font/google";
 import Script from "next/script";
 import { WhatsAppFloat } from "@/components/common/whatsapp-float";
 import { WhatsAppStickyBar } from "@/components/common/whatsapp-sticky-bar";
@@ -8,17 +8,17 @@ import { Navbar } from "@/components/layout/navbar";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
-const mulish = Mulish({
-  variable: "--font-mulish",
+const poppins = Poppins({
+  variable: "--font-poppins",
   subsets: ["latin"],
-  weight: ["400", "600", "700"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
-const spectral = Spectral({
-  variable: "--font-spectral",
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
   subsets: ["latin"],
-  weight: ["500", "600"],
+  weight: ["500", "600", "700"],
   display: "swap",
 });
 
@@ -51,7 +51,7 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${mulish.variable} ${spectral.variable} h-full antialiased`}
+      className={`${poppins.variable} ${playfair.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col pb-16 lg:pb-0">
         {/* Google Tag Manager */}

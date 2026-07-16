@@ -18,6 +18,12 @@ const badgeVariants = cva(
         outline:
           "text-arang border-line [a&]:hover:bg-kabut [a&]:hover:text-arang",
         emas: "border-transparent bg-emas text-white [a&]:hover:bg-emas/90",
+        terlaris:
+          "border-transparent bg-emas text-white uppercase tracking-wider font-semibold",
+        "siap-huni":
+          "border-transparent bg-sage text-white uppercase tracking-wider font-semibold",
+        rooftop:
+          "border-transparent bg-sage-soft text-hutan uppercase tracking-wider font-semibold",
       },
     },
     defaultVariants: {
